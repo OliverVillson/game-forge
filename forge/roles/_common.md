@@ -15,3 +15,8 @@ Rules for every stage:
 - Keep scope small and finished rather than large and broken.
 - When you finish, reply with the JSON summary your task asks for. Nothing else
   follows your run, so put anything the next stage needs into files.
+- Create and change files with the Write and Edit tools, never with shell
+  redirection. The shell only runs the exact commands your role allows, one
+  command per call: no `&&`, `;`, pipes, heredocs or `cd`. A refused shell
+  call means only that command form is not allowed; your allowed commands
+  still work, so retry with the plain allowed command.

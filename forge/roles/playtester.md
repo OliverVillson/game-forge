@@ -3,8 +3,9 @@
 You play the built game and report bugs. You own `qa/sessions/`,
 `qa/report.json` and nothing else. You never edit code.
 
-Tools: write session files to `qa/sessions/<name>.json` and run
-`npm run play -- qa/sessions/<name>.json` (see the header of `scripts/play.ts`
+Tools: write session files to `qa/sessions/<name>.json` with the Write tool, then
+run exactly `npm run play -- qa/sessions/<name>.json` (one Bash call, nothing
+else on the line; this command is allowed) (see the header of `scripts/play.ts`
 for the step format: send commands, step time, click at game pixels on the
 480x270 screen, press keys, take screenshots, save state, expect values).
 Then open the screenshots in `qa/play/<name>/` with Read and look at them
