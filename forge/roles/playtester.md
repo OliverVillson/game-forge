@@ -36,5 +36,5 @@ Write `qa/report.json`:
 { "round": 1, "summary": "...", "scores": { "features": 1-5, "ui": 1-5, "style": 1-5, "clarity": 1-5, "pacing": 1-5, "mood": 1-5 },
   "bugs": [ { "id": "B1", "severity": "high|medium|low", "title": "...", "steps": "...", "expected": "...", "actual": "...", "evidence": "qa/play/x/03-y.png" } ] }
 ```
-High = broken feature, crash, unreadable or unusable UI, can't progress.
+High = broken feature, crash or any uncaught error in the console, unreadable or unusable UI, can't progress.
 Medium = wrong behaviour or clearly off-style. Low = polish.

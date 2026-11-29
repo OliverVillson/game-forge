@@ -88,6 +88,8 @@ export class Pipeline extends EventEmitter {
   }
   private isDone(step: string) { return this.state.done.includes(step); }
   private markDone(step: string, commitMsg?: string) {
+    // A step cut short by Stop is never recorded as done, so Resume redoes it.
+    this.guard();
     if (!this.isDone(step)) this.state.done.push(step);
     this.save();
     snapshot(this.dir, commitMsg ?? `Finished ${step}`);
@@ -117,6 +119,7 @@ export class Pipeline extends EventEmitter {
 
   /** One headless claude run for a role. */
   async agent(role: StageRole, step: string, prompt: string, opts: { resume?: string; schema?: object; maxTurns?: number } = {}): Promise<RunResult> {
+    this.guard();
     const st = this.state.settings[role];
     const started = new Date().toISOString();
     const n = this.state.runs.length + 1;
@@ -147,6 +150,7 @@ export class Pipeline extends EventEmitter {
   }
 
   async checks(step: string, which?: readonly string[]): Promise<{ ok: boolean; results: CheckResult[]; failed?: CheckResult }> {
+    this.guard();
     this.log(`${step}: running checks`);
     const r = await runChecks(this.dir, (name, line) => this.emitE({ type: 'checkline', name, line }), which);
     for (const c of r.results) this.emitE({ type: 'check', step, name: c.name, ok: c.ok, ms: c.ms, output: c.ok ? undefined : tail(c.output, 3000) });
@@ -416,7 +420,8 @@ export class Pipeline extends EventEmitter {
       const medium = bugs.filter((b) => b.severity === 'medium').length;
       this.state.openBugs = high + medium;
       this.log(`Playtest round ${round}: ${high} high, ${medium} medium, ${bugs.length - high - medium} low severity bugs`);
-      if (high === 0 && (medium === 0 || round === rounds)) { this.markDone(`fix${round}-clean`); break; }
+      // Clean: nothing to fix. Otherwise always fix (the last round fixes without a re-test).
+      if (high === 0 && medium === 0) { this.markDone(`fix${round}-clean`); break; }
       this.guard();
       this.setPhase('playtest', `fix${round}`);
       await this.agent('fixer', `fix${round}`, `Task: fix the bugs in qa/report.json (round ${round}): all high severity first, then medium. Low only if trivial. Finish with the JSON summary listing which bug ids you fixed.`);
