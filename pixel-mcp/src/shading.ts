@@ -39,7 +39,7 @@ export function makeRamp(base: string, steps = 5, opts: { shift?: number; darkes
   const { h, s, l } = rgbToHsl(r, g, b);
   const shift = opts.shift ?? 0.22;
   const lo = opts.darkest ?? Math.max(0.08, l * 0.34);
-  const hi = opts.lightest ?? Math.min(0.9, l + (1 - l) * 0.62);
+  const hi = opts.lightest ?? Math.min(0.88, l + (1 - l) * 0.42);
   const mid = Math.floor((steps - 1) / 2);
   const out: string[] = [];
   for (let i = 0; i < steps; i++) {
@@ -60,7 +60,7 @@ export function makeRamp(base: string, steps = 5, opts: { shift?: number; darkes
       const t = (i - mid) / (steps - 1 - mid);
       L = l + (hi - l) * t;
       H = hueToward(h, 55, shift * t);
-      S = satFor(L, C * (1 - 0.3 * t));
+      S = satFor(L, C * (1 - 0.15 * t));
     } else L = l;
     out.push(hslToHex(H, S, L));
   }
@@ -128,7 +128,7 @@ export function shadeFrame(rows: string[], pal: Palette, rules: StyleRules, opts
     let delta = 0;
     const toLight = distTo(x, y, lx, ly, 2);
     const away = distTo(x, y, -lx, -ly, depth);
-    if (opts.highlight !== false && toLight === 1) delta += 1;
+    if (opts.highlight === true && toLight === 1) delta += 1;
     if (away <= depth) delta -= away === 1 && depth >= 2 ? 2 : 1;
     if (opts.ao !== false && isEdge(at(x, y + 1)) && y > h * 0.5) delta -= 1;
     if (delta === 0) continue;

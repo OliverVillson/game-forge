@@ -17,12 +17,12 @@ How to draw:
   held tool, face. Keep the body proportions. Never draw a character from scratch.
 - Follow `docs/house-style.md` section 3. The workflow for every other sprite:
   1. `draw_sprite` the silhouette filled with each material's MID tone only.
-  2. `shade` it (light from the style guide's direction, depth 2, highlight on)
+  2. `shade` it (light from the style guide's direction, depth 2; highlight only for glass, metal or water)
      so form shadows and highlights come from the ramps automatically.
   3. `selout` for a selective outline (darker on the shadow side, lighter or
      none on the lit side) instead of a flat black line.
   4. Hand detail with `edit_sprite`: eyes, texture (wood grain, cloth folds,
-     stone cracks with sparse dither), 1-2 bright highlight pixels.
+     stone cracks with sparse dither). Keep it matte: no glossy streaks.
   5. `drop_shadow` (ground) for objects that stand on the floor, unless the
      engineer adds shadows in code (style guide says which).
   Check every sprite against the polish checklist at the end of house style section 3.

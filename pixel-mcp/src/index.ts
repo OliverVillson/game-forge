@@ -197,7 +197,7 @@ const lightEnum = z.enum(['top-left', 'top', 'top-right', 'left', 'right']);
 
 server.registerTool('shade', {
   description: 'Automatically light and shade a sprite drawn in flat ramp colours: pixels on the edge facing the light go one tone lighter, pixels on the far side 1-2 tones darker, bottom rows get ambient occlusion. Only colours that belong to a ramp change (names like wood_0..wood_4 or wood_dark/wood_mid/wood_light). Draw flat mid tones first, then shade, then hand-fix with edit_sprite. All frames unless `frame` is given.',
-  inputSchema: { name: z.string(), frame: z.number().int().min(0).optional(), light: lightEnum.optional(), depth: z.number().int().min(1).max(4).optional().describe('how far the core shadow reaches, default 2'), highlight: z.boolean().optional(), ao: z.boolean().optional() },
+  inputSchema: { name: z.string(), frame: z.number().int().min(0).optional(), light: lightEnum.optional(), depth: z.number().int().min(1).max(4).optional().describe('how far the core shadow reaches, default 2'), highlight: z.boolean().optional().describe('default false: matte finish; true adds the lightest tone on lit edges (only for shiny things like glass, metal, water)'), ao: z.boolean().optional() },
 }, wrap(({ name, frame, light, depth, highlight, ao }: { name: string; frame?: number; light?: LightDir; depth?: number; highlight?: boolean; ao?: boolean }) => {
   const s = store.getSprite(name);
   const pal = store.palette(), rules = store.rules();

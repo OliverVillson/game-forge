@@ -13,7 +13,12 @@ genre's qualities, never copy a specific game's characters, tiles or UI.
 ## 1. Value, light and depth
 
 - **Every sprite is shaded as a solid object**: lit side, mid, core shadow,
-  and a cast or contact shadow on the ground. Flat fills are the main thing
+  and a cast or contact shadow on the ground.
+- **Matte, soft finish, not shiny.** Most surfaces (skin, hair, cloth, wood,
+  soil, leaves) use the mid tone, one or two shadow tones and only a small
+  soft light area. The lightest ramp tone and single bright highlight pixels
+  are only for genuinely shiny things: glass, metal, water, wet or polished
+  surfaces. No glossy streaks on hair, no rim light around everything. Flat fills are the main thing
   that makes art look cheap.
 - **One light direction** (default top-left key light): highlights on top and
   left edges, shadows on the bottom and right, cast shadows fall down-right.
@@ -52,11 +57,12 @@ genre's qualities, never copy a specific game's characters, tiles or UI.
   body proportions identical across the cast.
 - **Objects and props are chunky and readable** at 1x: full 1px outline in
   the dark outline colour (lighter selective outline inside), at least 3
-  tones plus a highlight pixel, a contact shadow. Furniture and buildings
+  tones (mostly mid and shadow), a contact shadow; a highlight pixel only on
+  shiny materials. Furniture and buildings
   are drawn taller than their footprint (you see the top and the front).
 - **Trees and big plants** (32x48 and up): foliage built from rounded
   clusters, each cluster with its own shadow underside and a highlight
-  clump on top-left; a darker canopy shadow on the ground below.
+  clump on top-left (a slightly lighter green, not a bright one); a darker canopy shadow on the ground below.
 - **Ground tiles (16x16)**: never a flat colour. Grass has tufts, small
   flowers and light/dark blades; soil has clods and pebbles; floors have
   boards or stones with grain. Make 2-4 variants of every common ground tile
@@ -73,7 +79,7 @@ genre's qualities, never copy a specific game's characters, tiles or UI.
   butterflies, smoke).
 - **Polish checklist** (the art review checks every sprite against it): no
   flat area larger than 4x4 pixels of one colour on an object; outline,
-  3+ tones and a highlight; shadow; reads clearly at 1x; same proportions and
+  3+ tones; shadow; not glossy (bright highlights only on shiny materials); reads clearly at 1x; same proportions and
   outline treatment as the rest of the set.
 
 ## 4. Screen and UI: the world fills the screen
