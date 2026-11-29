@@ -1,0 +1,29 @@
+{
+  "name": "forge-game",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "soak": "tsx scripts/soak.ts",
+    "boot": "tsx scripts/boot.ts",
+    "kitlock": "tsx scripts/kitlock.ts",
+    "check": "npm run kitlock && npm run typecheck && npm run test && npm run soak && npm run build && npm run boot",
+    "play": "tsx scripts/play.ts"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "playwright": "^1.63.0",
+    "tsx": "^4.20.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "3.2.7"
+  }
+}
