@@ -63,7 +63,10 @@ genre's qualities, never copy a specific game's characters, tiles or UI.
 - **Trees and big plants** (32x48 and up): foliage built from rounded
   clusters, each cluster with its own shadow underside and a highlight
   clump on top-left (a slightly lighter green, not a bright one); a darker canopy shadow on the ground below.
-- **Ground tiles (16x16)**: never a flat colour. Grass has tufts, small
+- **Ground tiles (16x16)**: never a flat colour, but never uniform per-pixel
+  noise either: texture comes in small clusters (a tuft of 3-5 pixels, a
+  pebble, a flower) on a calm base with gentle 2-tone patches, so the ground
+  reads as quiet background behind characters and crops. Grass has tufts, small
   flowers and light/dark blades; soil has clods and pebbles; floors have
   boards or stones with grain. Make 2-4 variants of every common ground tile
   and scatter them so repetition does not show; paths and water edges use
@@ -78,7 +81,8 @@ genre's qualities, never copy a specific game's characters, tiles or UI.
   ambient motion in the world (swaying crops, flickering fires, water shimmer,
   butterflies, smoke).
 - **Polish checklist** (the art review checks every sprite against it): no
-  flat area larger than 4x4 pixels of one colour on an object; outline,
+  flat area larger than 4x4 pixels of one colour on an object; no noisy
+  speckle on ground tiles; outline,
   3+ tones; shadow; not glossy (bright highlights only on shiny materials); reads clearly at 1x; same proportions and
   outline treatment as the rest of the set.
 
