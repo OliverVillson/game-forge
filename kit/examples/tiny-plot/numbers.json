@@ -1,0 +1,14 @@
+{
+  "startMoney": 50,
+  "maxEnergy": 30,
+  "energyCost": { "till": 2, "plant": 1, "water": 1, "harvest": 1 },
+  "plot": { "w": 10, "h": 6 },
+  "crops": {
+    "turnip": { "seedCost": 10, "sellPrice": 25, "daysToGrow": 3, "stages": 4 },
+    "carrot": { "seedCost": 20, "sellPrice": 60, "daysToGrow": 5, "stages": 4 }
+  },
+  "upgrades": {
+    "bigCan": { "cost": 150, "label": "Big watering can (water 3 tiles)" }
+  },
+  "goalMoney": 1000
+}

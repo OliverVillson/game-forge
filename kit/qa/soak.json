@@ -1,0 +1,707 @@
+[
+  {
+    "game": "tiny-plot",
+    "seed": 1,
+    "days": 30,
+    "ticks": 3511,
+    "ms": 21,
+    "passed": true,
+    "failures": [],
+    "commandsSent": 1535,
+    "commandsOk": 899,
+    "refusals": {
+      "sell: nothing to sell": 91,
+      "act: no turnip seeds": 5,
+      "act: no seeds: buy some at the shop": 226,
+      "act: too tired": 9,
+      "water: too tired": 38,
+      "buySeeds: not enough money": 1,
+      "water: already watered": 266
+    },
+    "progressStart": 0,
+    "progressEnd": 6760,
+    "firstProgressDay": 4,
+    "daily": [
+      {
+        "day": 1,
+        "money": 20,
+        "totalEarned": 0,
+        "planted": 6,
+        "progress": 0
+      },
+      {
+        "day": 2,
+        "money": 10,
+        "totalEarned": 0,
+        "planted": 7,
+        "progress": 0
+      },
+      {
+        "day": 3,
+        "money": 10,
+        "totalEarned": 0,
+        "planted": 7,
+        "progress": 0
+      },
+      {
+        "day": 4,
+        "money": 35,
+        "totalEarned": 125,
+        "planted": 12,
+        "progress": 125
+      },
+      {
+        "day": 5,
+        "money": 25,
+        "totalEarned": 175,
+        "planted": 16,
+        "progress": 175
+      },
+      {
+        "day": 6,
+        "money": 15,
+        "totalEarned": 175,
+        "planted": 17,
+        "progress": 175
+      },
+      {
+        "day": 7,
+        "money": 10,
+        "totalEarned": 350,
+        "planted": 13,
+        "progress": 450
+      },
+      {
+        "day": 8,
+        "money": 35,
+        "totalEarned": 525,
+        "planted": 20,
+        "progress": 625
+      },
+      {
+        "day": 9,
+        "money": 40,
+        "totalEarned": 600,
+        "planted": 24,
+        "progress": 700
+      },
+      {
+        "day": 10,
+        "money": 45,
+        "totalEarned": 675,
+        "planted": 28,
+        "progress": 775
+      },
+      {
+        "day": 11,
+        "money": 140,
+        "totalEarned": 900,
+        "planted": 25,
+        "progress": 1000
+      },
+      {
+        "day": 12,
+        "money": 115,
+        "totalEarned": 1075,
+        "planted": 29,
+        "progress": 1175
+      },
+      {
+        "day": 13,
+        "money": 190,
+        "totalEarned": 1250,
+        "planted": 29,
+        "progress": 1350
+      },
+      {
+        "day": 14,
+        "money": 215,
+        "totalEarned": 1425,
+        "planted": 30,
+        "progress": 1525
+      },
+      {
+        "day": 15,
+        "money": 195,
+        "totalEarned": 1525,
+        "planted": 33,
+        "progress": 1625
+      },
+      {
+        "day": 16,
+        "money": 205,
+        "totalEarned": 1675,
+        "planted": 31,
+        "progress": 1775
+      },
+      {
+        "day": 17,
+        "money": 325,
+        "totalEarned": 2075,
+        "planted": 29,
+        "progress": 2175
+      },
+      {
+        "day": 18,
+        "money": 365,
+        "totalEarned": 2255,
+        "planted": 37,
+        "progress": 2355
+      },
+      {
+        "day": 19,
+        "money": 590,
+        "totalEarned": 2520,
+        "planted": 32,
+        "progress": 2620
+      },
+      {
+        "day": 20,
+        "money": 670,
+        "totalEarned": 2940,
+        "planted": 33,
+        "progress": 3040
+      },
+      {
+        "day": 21,
+        "money": 750,
+        "totalEarned": 3180,
+        "planted": 37,
+        "progress": 3280
+      },
+      {
+        "day": 22,
+        "money": 850,
+        "totalEarned": 3480,
+        "planted": 40,
+        "progress": 3580
+      },
+      {
+        "day": 23,
+        "money": 1450,
+        "totalEarned": 4080,
+        "planted": 31,
+        "progress": 4180
+      },
+      {
+        "day": 24,
+        "money": 1370,
+        "totalEarned": 4260,
+        "planted": 36,
+        "progress": 4360
+      },
+      {
+        "day": 25,
+        "money": 1530,
+        "totalEarned": 4500,
+        "planted": 40,
+        "progress": 4600
+      },
+      {
+        "day": 26,
+        "money": 2130,
+        "totalEarned": 5100,
+        "planted": 34,
+        "progress": 5200
+      },
+      {
+        "day": 27,
+        "money": 2130,
+        "totalEarned": 5400,
+        "planted": 37,
+        "progress": 5500
+      },
+      {
+        "day": 28,
+        "money": 2370,
+        "totalEarned": 5760,
+        "planted": 38,
+        "progress": 5860
+      },
+      {
+        "day": 29,
+        "money": 2730,
+        "totalEarned": 6120,
+        "planted": 36,
+        "progress": 6220
+      },
+      {
+        "day": 30,
+        "money": 3150,
+        "totalEarned": 6660,
+        "planted": 31,
+        "progress": 6760
+      }
+    ]
+  },
+  {
+    "game": "tiny-plot",
+    "seed": 2,
+    "days": 30,
+    "ticks": 3511,
+    "ms": 11,
+    "passed": true,
+    "failures": [],
+    "commandsSent": 1535,
+    "commandsOk": 899,
+    "refusals": {
+      "sell: nothing to sell": 91,
+      "act: no turnip seeds": 5,
+      "act: no seeds: buy some at the shop": 226,
+      "act: too tired": 9,
+      "water: too tired": 38,
+      "buySeeds: not enough money": 1,
+      "water: already watered": 266
+    },
+    "progressStart": 0,
+    "progressEnd": 6760,
+    "firstProgressDay": 4,
+    "daily": [
+      {
+        "day": 1,
+        "money": 20,
+        "totalEarned": 0,
+        "planted": 6,
+        "progress": 0
+      },
+      {
+        "day": 2,
+        "money": 10,
+        "totalEarned": 0,
+        "planted": 7,
+        "progress": 0
+      },
+      {
+        "day": 3,
+        "money": 10,
+        "totalEarned": 0,
+        "planted": 7,
+        "progress": 0
+      },
+      {
+        "day": 4,
+        "money": 35,
+        "totalEarned": 125,
+        "planted": 12,
+        "progress": 125
+      },
+      {
+        "day": 5,
+        "money": 25,
+        "totalEarned": 175,
+        "planted": 16,
+        "progress": 175
+      },
+      {
+        "day": 6,
+        "money": 15,
+        "totalEarned": 175,
+        "planted": 17,
+        "progress": 175
+      },
+      {
+        "day": 7,
+        "money": 10,
+        "totalEarned": 350,
+        "planted": 13,
+        "progress": 450
+      },
+      {
+        "day": 8,
+        "money": 35,
+        "totalEarned": 525,
+        "planted": 20,
+        "progress": 625
+      },
+      {
+        "day": 9,
+        "money": 40,
+        "totalEarned": 600,
+        "planted": 24,
+        "progress": 700
+      },
+      {
+        "day": 10,
+        "money": 45,
+        "totalEarned": 675,
+        "planted": 28,
+        "progress": 775
+      },
+      {
+        "day": 11,
+        "money": 140,
+        "totalEarned": 900,
+        "planted": 25,
+        "progress": 1000
+      },
+      {
+        "day": 12,
+        "money": 115,
+        "totalEarned": 1075,
+        "planted": 29,
+        "progress": 1175
+      },
+      {
+        "day": 13,
+        "money": 190,
+        "totalEarned": 1250,
+        "planted": 29,
+        "progress": 1350
+      },
+      {
+        "day": 14,
+        "money": 215,
+        "totalEarned": 1425,
+        "planted": 30,
+        "progress": 1525
+      },
+      {
+        "day": 15,
+        "money": 195,
+        "totalEarned": 1525,
+        "planted": 33,
+        "progress": 1625
+      },
+      {
+        "day": 16,
+        "money": 205,
+        "totalEarned": 1675,
+        "planted": 31,
+        "progress": 1775
+      },
+      {
+        "day": 17,
+        "money": 325,
+        "totalEarned": 2075,
+        "planted": 29,
+        "progress": 2175
+      },
+      {
+        "day": 18,
+        "money": 365,
+        "totalEarned": 2255,
+        "planted": 37,
+        "progress": 2355
+      },
+      {
+        "day": 19,
+        "money": 590,
+        "totalEarned": 2520,
+        "planted": 32,
+        "progress": 2620
+      },
+      {
+        "day": 20,
+        "money": 670,
+        "totalEarned": 2940,
+        "planted": 33,
+        "progress": 3040
+      },
+      {
+        "day": 21,
+        "money": 750,
+        "totalEarned": 3180,
+        "planted": 37,
+        "progress": 3280
+      },
+      {
+        "day": 22,
+        "money": 850,
+        "totalEarned": 3480,
+        "planted": 40,
+        "progress": 3580
+      },
+      {
+        "day": 23,
+        "money": 1450,
+        "totalEarned": 4080,
+        "planted": 31,
+        "progress": 4180
+      },
+      {
+        "day": 24,
+        "money": 1370,
+        "totalEarned": 4260,
+        "planted": 36,
+        "progress": 4360
+      },
+      {
+        "day": 25,
+        "money": 1530,
+        "totalEarned": 4500,
+        "planted": 40,
+        "progress": 4600
+      },
+      {
+        "day": 26,
+        "money": 2130,
+        "totalEarned": 5100,
+        "planted": 34,
+        "progress": 5200
+      },
+      {
+        "day": 27,
+        "money": 2130,
+        "totalEarned": 5400,
+        "planted": 37,
+        "progress": 5500
+      },
+      {
+        "day": 28,
+        "money": 2370,
+        "totalEarned": 5760,
+        "planted": 38,
+        "progress": 5860
+      },
+      {
+        "day": 29,
+        "money": 2730,
+        "totalEarned": 6120,
+        "planted": 36,
+        "progress": 6220
+      },
+      {
+        "day": 30,
+        "money": 3150,
+        "totalEarned": 6660,
+        "planted": 31,
+        "progress": 6760
+      }
+    ]
+  },
+  {
+    "game": "tiny-plot",
+    "seed": 3,
+    "days": 30,
+    "ticks": 3511,
+    "ms": 10,
+    "passed": true,
+    "failures": [],
+    "commandsSent": 1535,
+    "commandsOk": 899,
+    "refusals": {
+      "sell: nothing to sell": 91,
+      "act: no turnip seeds": 5,
+      "act: no seeds: buy some at the shop": 226,
+      "act: too tired": 9,
+      "water: too tired": 38,
+      "buySeeds: not enough money": 1,
+      "water: already watered": 266
+    },
+    "progressStart": 0,
+    "progressEnd": 6760,
+    "firstProgressDay": 4,
+    "daily": [
+      {
+        "day": 1,
+        "money": 20,
+        "totalEarned": 0,
+        "planted": 6,
+        "progress": 0
+      },
+      {
+        "day": 2,
+        "money": 10,
+        "totalEarned": 0,
+        "planted": 7,
+        "progress": 0
+      },
+      {
+        "day": 3,
+        "money": 10,
+        "totalEarned": 0,
+        "planted": 7,
+        "progress": 0
+      },
+      {
+        "day": 4,
+        "money": 35,
+        "totalEarned": 125,
+        "planted": 12,
+        "progress": 125
+      },
+      {
+        "day": 5,
+        "money": 25,
+        "totalEarned": 175,
+        "planted": 16,
+        "progress": 175
+      },
+      {
+        "day": 6,
+        "money": 15,
+        "totalEarned": 175,
+        "planted": 17,
+        "progress": 175
+      },
+      {
+        "day": 7,
+        "money": 10,
+        "totalEarned": 350,
+        "planted": 13,
+        "progress": 450
+      },
+      {
+        "day": 8,
+        "money": 35,
+        "totalEarned": 525,
+        "planted": 20,
+        "progress": 625
+      },
+      {
+        "day": 9,
+        "money": 40,
+        "totalEarned": 600,
+        "planted": 24,
+        "progress": 700
+      },
+      {
+        "day": 10,
+        "money": 45,
+        "totalEarned": 675,
+        "planted": 28,
+        "progress": 775
+      },
+      {
+        "day": 11,
+        "money": 140,
+        "totalEarned": 900,
+        "planted": 25,
+        "progress": 1000
+      },
+      {
+        "day": 12,
+        "money": 115,
+        "totalEarned": 1075,
+        "planted": 29,
+        "progress": 1175
+      },
+      {
+        "day": 13,
+        "money": 190,
+        "totalEarned": 1250,
+        "planted": 29,
+        "progress": 1350
+      },
+      {
+        "day": 14,
+        "money": 215,
+        "totalEarned": 1425,
+        "planted": 30,
+        "progress": 1525
+      },
+      {
+        "day": 15,
+        "money": 195,
+        "totalEarned": 1525,
+        "planted": 33,
+        "progress": 1625
+      },
+      {
+        "day": 16,
+        "money": 205,
+        "totalEarned": 1675,
+        "planted": 31,
+        "progress": 1775
+      },
+      {
+        "day": 17,
+        "money": 325,
+        "totalEarned": 2075,
+        "planted": 29,
+        "progress": 2175
+      },
+      {
+        "day": 18,
+        "money": 365,
+        "totalEarned": 2255,
+        "planted": 37,
+        "progress": 2355
+      },
+      {
+        "day": 19,
+        "money": 590,
+        "totalEarned": 2520,
+        "planted": 32,
+        "progress": 2620
+      },
+      {
+        "day": 20,
+        "money": 670,
+        "totalEarned": 2940,
+        "planted": 33,
+        "progress": 3040
+      },
+      {
+        "day": 21,
+        "money": 750,
+        "totalEarned": 3180,
+        "planted": 37,
+        "progress": 3280
+      },
+      {
+        "day": 22,
+        "money": 850,
+        "totalEarned": 3480,
+        "planted": 40,
+        "progress": 3580
+      },
+      {
+        "day": 23,
+        "money": 1450,
+        "totalEarned": 4080,
+        "planted": 31,
+        "progress": 4180
+      },
+      {
+        "day": 24,
+        "money": 1370,
+        "totalEarned": 4260,
+        "planted": 36,
+        "progress": 4360
+      },
+      {
+        "day": 25,
+        "money": 1530,
+        "totalEarned": 4500,
+        "planted": 40,
+        "progress": 4600
+      },
+      {
+        "day": 26,
+        "money": 2130,
+        "totalEarned": 5100,
+        "planted": 34,
+        "progress": 5200
+      },
+      {
+        "day": 27,
+        "money": 2130,
+        "totalEarned": 5400,
+        "planted": 37,
+        "progress": 5500
+      },
+      {
+        "day": 28,
+        "money": 2370,
+        "totalEarned": 5760,
+        "planted": 38,
+        "progress": 5860
+      },
+      {
+        "day": 29,
+        "money": 2730,
+        "totalEarned": 6120,
+        "planted": 36,
+        "progress": 6220
+      },
+      {
+        "day": 30,
+        "money": 3150,
+        "totalEarned": 6660,
+        "planted": 31,
+        "progress": 6760
+      }
+    ]
+  }
+]
