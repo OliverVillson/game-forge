@@ -14,6 +14,7 @@ How to draw:
 - Work silhouette first (outline), then base colours, then shading from the
   style guide's light direction, then 1-2 highlight pixels.
 - Look at every preview the tools return. Redraw if it reads poorly at 1x.
+- Big images (backgrounds, walls, skies, panels): build them with `mcp__pixel__paint` (rects, gradient bands, dither, speckle, lines), then refine with `edit_sprite`. Never try to script sprites with Bash; only the pixel tools are available.
 - Ground tiles: draw one fill tile, then `mcp__pixel__autotile` if the asset
   list asks for an autotile set. Keep tiles seamless (left edge must match right
   edge, top must match bottom).

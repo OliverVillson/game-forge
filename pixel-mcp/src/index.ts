@@ -136,6 +136,47 @@ server.registerTool('edit_sprite', {
   return ok(txt(`Edited frame ${fi}. ${describeSprite(s)}`), img(preview(store, s)));
 }));
 
+server.registerTool('paint', {
+  description: 'Paint shapes onto a sprite frame instead of typing every row: good for big backgrounds, skies, walls, gradients and dithering. Creates the sprite (filled with `background`, default transparent) if it does not exist. Ops run in order; colours are palette chars. Then refine details with edit_sprite.',
+  inputSchema: {
+    name: z.string(),
+    width: z.number().int().min(1).max(512).optional().describe('needed when creating'),
+    height: z.number().int().min(1).max(512).optional(),
+    frame: z.number().int().min(0).optional(),
+    background: z.string().length(1).optional(),
+    ops: z.array(z.object({
+      op: z.enum(['rect', 'outline', 'line', 'dither', 'ellipse', 'speckle', 'hband']).describe('rect: filled box; outline: box border; line: x,y to x2,y2; dither: checker of c and c2 in a box; ellipse: filled ellipse in a box; speckle: random single pixels of c at density 0..1 in a box (seeded); hband: rows y..y+h of c (gradient bands)'),
+      x: z.number().int().optional(), y: z.number().int().optional(), w: z.number().int().optional(), h: z.number().int().optional(),
+      x2: z.number().int().optional(), y2: z.number().int().optional(),
+      c: z.string().length(1), c2: z.string().length(1).optional(),
+      density: z.number().min(0).max(1).optional(), seed: z.number().int().optional(),
+    })).min(1),
+  },
+}, wrap(({ name, width, height, frame, background, ops }: { name: string; width?: number; height?: number; frame?: number; background?: string; ops: { op: string; x?: number; y?: number; w?: number; h?: number; x2?: number; y2?: number; c: string; c2?: string; density?: number; seed?: number }[] }) => {
+  let s: Sprite;
+  if (store.hasSprite(name)) s = store.getSprite(name);
+  else {
+    if (!width || !height) throw new Error('give width and height to create a new sprite');
+    s = { name, w: width, h: height, frames: [Array(height).fill((background ?? '.').repeat(width))] };
+  }
+  const fi = frame ?? 0;
+  if (!s.frames[fi]) throw new Error(`no frame ${fi}`);
+  const g = s.frames[fi].map((r) => [...r]);
+  const put = (x: number, y: number, c: string) => { if (x >= 0 && y >= 0 && x < s.w && y < s.h) g[y][x] = c; };
+  for (const o of ops) {
+    const x = o.x ?? 0, y = o.y ?? 0, w = o.w ?? s.w - x, h = o.h ?? s.h - y;
+    if (o.op === 'rect' || o.op === 'hband') for (let yy = y; yy < y + h; yy++) for (let xx = (o.op === 'hband' ? 0 : x); xx < (o.op === 'hband' ? s.w : x + w); xx++) put(xx, yy, o.c);
+    else if (o.op === 'outline') for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { if (yy === y || yy === y + h - 1 || xx === x || xx === x + w - 1) put(xx, yy, o.c); }
+    else if (o.op === 'dither') for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) put(xx, yy, (xx + yy) % 2 ? (o.c2 ?? '.') : o.c);
+    else if (o.op === 'ellipse') { const cx = x + (w - 1) / 2, cy = y + (h - 1) / 2; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) if (((xx - cx) / (w / 2)) ** 2 + ((yy - cy) / (h / 2)) ** 2 <= 1) put(xx, yy, o.c); }
+    else if (o.op === 'line') { const x2 = o.x2 ?? x, y2 = o.y2 ?? y; const n = Math.max(Math.abs(x2 - x), Math.abs(y2 - y), 1); for (let i = 0; i <= n; i++) put(Math.round(x + ((x2 - x) * i) / n), Math.round(y + ((y2 - y) * i) / n), o.c); }
+    else if (o.op === 'speckle') { let r = (o.seed ?? 7) >>> 0; const rnd = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) if (rnd() < (o.density ?? 0.05)) put(xx, yy, o.c); }
+  }
+  s.frames[fi] = g.map((r) => r.join(''));
+  store.saveSprite(s);
+  return ok(txt(describeSprite(s)), img(preview(store, s)));
+}));
+
 server.registerTool('derive_frames', {
   description: 'Generate starting animation frames from a base frame, appended to the sprite with an animation entry: bob (idle, 2 frames), walk (4 frames, legs = bottom 30%), blink (2 frames, edit the eyes after), mirror (flipped copy). Always inspect and touch up the result with edit_sprite.',
   inputSchema: {
