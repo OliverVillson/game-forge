@@ -105,7 +105,10 @@ if you must, call `super.x()` first.
 | Widget | Signature |
 |---|---|
 | `text(scene, x, y, str, { size?, color?, wrap?, align?, bold? })` | pixel font text. size 8 = 1x (7px caps, 10px lines), 14+ = 2x, 24+ = 3x. Returns `PixelText` (`setText`, `setColor(css)`, `setOrigin`, `width`, `height`) |
-| `new Panel(scene, x, y, w, h, fill?)` | framed box (a Container: `.add(child)`) |
+| `new HudChip(scene, x, y, iconKey, value?)` | small icon + value chip for the HUD; `.setValue(str)` |
+| `new IconButton(scene, x, y, iconKey, tip, onClick, { size?, hotkey? })` | 16px icon button with tooltip and optional hotkey (e.g. `'S'`) |
+| `new Drawer(scene, { title, side: 'left'\|'right'\|'bottom'\|'center', w?, h?, pause?, onToggle? })` | menu that slides in on demand, closed by default; `.content` (Container to add children to, coordinates inside the drawer), `.open()`, `.close()`, `.toggle()`, `.isOpen`; Esc closes; pauses time while open |
+| `new Panel(scene, x, y, w, h, fill?)` | framed box (a Container: `.add(child)`); uses the `ui_panel` nine-slice if it exists. Use inside Drawers, not as a permanent screen panel |
 | `new Button(scene, x, y, label, onClick, { w?, h?, size? })` | `.setEnabled(bool)`, `.setLabel(str)` |
 | `toast(scene, msg, color?)` | message at the top that fades |
 | `popup(scene, x, y, msg, color?)` | floating "+12g" |
@@ -115,6 +118,19 @@ if you must, call `super.x()` first.
 | `new Bar(scene, x, y, w, h, color?)` | `.setValue(0..1)` |
 | `setTheme({...})` | colours for all widgets; export `uiTheme` from `src/game/index.ts` instead |
 | `theme` | current colours (`theme.good`, `theme.bad`, `theme.text`...) |
+
+### Lighting (`lighting.ts`) — SimScene creates `this.lighting` before `build()`
+Fields on SimScene: `dayAmbient` (default `0xd6cfe0`), `nightAmbient` (`0x2c2548`), `vignette` (0.55),
+`useLighting` (set false in the constructor to turn it off). Ambient fades from day to night automatically.
+`this.lighting.addLight({ x, y, radius, color, intensity?, flicker?, follow?, offsetX?, offsetY?, on? })` returns a
+light you can change (`light.radius = 80; light.on = false`) or `removeLight(light)`. `setAmbient(color)`, `clearLights()`.
+`addShadow(sprite, { width?, height?, alpha?, offsetY? })`: oval shadow that follows a sprite.
+
+### Perspective (`perspective.ts`)
+`ySort(objects, base = 100)`: set depth by foot y each frame (top-down three-quarter).
+`new ParallaxLayers(scene)` with `.add(key, factor, depth, { y?, height?, width? })` (side-on diorama backgrounds).
+`isoToScreen(x, y, tw = 32, th = 16)`, `screenToIso(sx, sy, ...)`, `new IsoLayer(scene, w, h, opts)` with
+`.sync((x,y) => key | null)`, `.toScreen(x, y)`, `.pick(worldX, worldY)` (isometric).
 
 ### Tiles and camera (`tiles.ts`)
 `new TileLayer(scene, w, h, { tile?, x?, y?, depth? })` with `.sync((x,y) => key | null)` each frame

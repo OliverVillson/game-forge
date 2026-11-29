@@ -149,14 +149,14 @@ function showNew() {
     <div class="sub">Fill in the pitch; everything else is optional and gets sensible genre defaults. The build runs straight through on your own Claude Code subscription.</div>
     <div class="grid2">
       <div><label>Working title</label><input id="f_name" placeholder="e.g. Night Market" /></div>
-      <div><label>Genre playbook</label><select id="f_playbook"><option value="">pick for me</option>${pb}</select></div>
+      <div><label>Genre playbook</label><select id="f_playbook" onchange="pickCamera()"><option value="">pick for me</option>${pb}</select></div>
     </div>
     ${FIELDS.slice(0, 1).map(field).join('')}
     <div class="grid2">${FIELDS.slice(1, 3).map(field).join('')}</div>
     ${FIELDS.slice(3, 5).map(field).join('')}
     <label>Look</label>
     <div class="grid3">
-      <select id="f_camera"><option value="">Camera: any</option><option>top-down</option><option>three-quarter</option><option>side view</option><option>desk view, single screen</option></select>
+      <select id="f_camera" title="Camera angle"><option value="">Camera: genre default</option><option value="top-down three-quarter">Camera: top-down three-quarter</option><option value="side-on diorama">Camera: side-on diorama</option><option value="first-person desk view">Camera: first-person desk view</option><option value="isometric">Camera: isometric</option></select>
       <select id="f_tile"><option value="">Tile size: 16 px</option><option>16 px</option><option>24 px</option><option>32 px</option></select>
       <input id="f_mood" placeholder="Mood: e.g. neon on dark blue" />
     </div>
@@ -186,6 +186,11 @@ function showNew() {
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
   drop.ondragleave = () => drop.classList.remove('over');
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
+}
+function pickCamera() {
+  // Preselect the genre's default camera; the player can still change it.
+  const cam = META.cameras?.[$('#f_playbook').value];
+  if (cam) $('#f_camera').value = cam;
 }
 function field([id, label, ph, rows]) {
   return `<div><label>${label}</label>` + (rows > 1 ? `<textarea id="f_${id}" rows="${rows}" placeholder="${esc(ph)}"></textarea>` : `<input id="f_${id}" placeholder="${esc(ph)}" />`) + '</div>';

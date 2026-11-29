@@ -11,10 +11,19 @@ How to draw:
 - `mcp__pixel__draw_sprite` takes one string per row; each character is a
   palette char, `.` is transparent. Row count = height, row length = width.
   Count carefully; the tool rejects wrong sizes and tells you where.
-- Work silhouette first (outline), then base colours, then shading from the
-  style guide's light direction, then 1-2 highlight pixels.
+- Follow `docs/house-style.md` section 3. The workflow for every sprite:
+  1. `draw_sprite` the silhouette filled with each material's MID tone only.
+  2. `shade` it (light from the style guide's direction, depth 2, highlight on)
+     so form shadows and highlights come from the ramps automatically.
+  3. `selout` for a selective outline (darker on the shadow side, lighter or
+     none on the lit side) instead of a flat black line.
+  4. Hand detail with `edit_sprite`: eyes, texture (wood grain, cloth folds,
+     stone cracks with sparse dither), 1-2 bright highlight pixels.
+  5. `drop_shadow` (ground) for objects that stand on the floor, unless the
+     engineer adds shadows in code (style guide says which).
+  Aim for most of each sprite's area in mid and shadow tones; highlights are rare.
 - Look at every preview the tools return. Redraw if it reads poorly at 1x.
-- Big images (backgrounds, walls, skies, panels): build them with `mcp__pixel__paint` (rects, gradient bands, dither, speckle, lines), then refine with `edit_sprite`. Never try to script sprites with Bash; only the pixel tools are available.
+- Big images (backgrounds, walls, skies, panels): build them with `mcp__pixel__paint` (rects, gradient bands, dither, speckle, lines), keep them dark and low-contrast so the lit gameplay objects stand out, then refine with `edit_sprite`. Never try to script sprites with Bash; only the pixel tools are available.
 - Ground tiles: draw one fill tile, then `mcp__pixel__autotile` if the asset
   list asks for an autotile set. Keep tiles seamless (left edge must match right
   edge, top must match bottom).

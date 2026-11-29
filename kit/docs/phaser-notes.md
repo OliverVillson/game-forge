@@ -11,7 +11,7 @@ This project uses **Phaser 3.90.0**, not Phaser 4. Use Phaser 3 APIs only.
 - **Scaling sprites by non-integers.** Only `setScale(1|2|3)`.
 - **Using `scene.time` or `setTimeout` for game rules.** Game rules use the sim clock. Tweens are fine for visuals.
 - **Creating objects in `draw()` every frame.** Create in `build()`, update in `draw()`. Use `TileLayer.sync` for grids.
-- **Forgetting depth.** World 0..999, entities by y (`setDepth(y)`), UI 5000+, toasts 10000.
+- **Forgetting depth.** World below 4000 (entities by y: `setDepth(y)` or `ySort`), lighting 4000-4001 (from SimScene), UI 5000+, HUD 6000, drawers 7000, toasts 10000. Anything at 4000+ is not darkened by the lighting; anything below is.
 - **Missing `setScrollFactor(0)` on HUD** when the camera moves.
 - **Pointer coordinates with a moving camera.** Use `pointer.worldX/worldY` for the world, `pointer.x/y` for UI.
 - **Input on Containers** needs `setSize(w,h)` and a hit area: `setInteractive(new Phaser.Geom.Rectangle(w/2, h/2, w, h), Phaser.Geom.Rectangle.Contains)` (Containers are centred).

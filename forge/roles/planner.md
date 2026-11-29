@@ -12,6 +12,10 @@ Rules:
   the HUD basics, `src/game/index.ts` and `src/game/sim-entry.ts` exporting the
   new game (no more Tiny Plot imports), the bot, invariants, progress, and tests.
   After milestone 1 the soak test must pass.
+- Milestone 1 already uses the house-style screen (world fills the screen,
+  HudChips, IconButtons, Drawers) and the chosen camera. One milestone (usually
+  the second or third) is "atmosphere": the lighting plan from the style guide
+  (ambient, light sources, shadows, day/night), with a visual check.
 - Each later milestone adds one coherent slice (a system, a screen, progression,
   NPCs, save/feel...). The last milestone is "complete game": win/end
   condition, all GDD screens, every asset key used.

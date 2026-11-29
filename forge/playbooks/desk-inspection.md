@@ -4,6 +4,10 @@ The player sits at a desk and processes a queue of cases (documents, people,
 parcels, claims) against rules that change each day, under time pressure, with
 consequences recorded in an end-of-day ledger.
 
+
+## Default camera
+Default camera: **first-person desk view**. A single fixed screen: a dim booth window at the top showing who is waiting, the lamp-lit desk below with papers the player drags. Drawers hold the rulebook and ledger. The brief may choose another camera; then follow the brief and `docs/house-style.md` section 5.
+
 ## Typical core loop
 next case arrives -> inspect documents against today's rules -> find discrepancies -> approve/deny (stamp) -> consequence -> repeat until shift ends -> ledger: income, penalties, expenses -> next day with new rules
 
@@ -23,7 +27,7 @@ next case arrives -> inspect documents against today's rules -> find discrepanci
 
 ## Screen layout pattern (480x270)
 Top strip: the "window" view (who is at the booth, queue). Bottom/desk area:
-DeskDocument papers the player drags, a Rulebook panel on one side, stamp
+DeskDocument papers the player drags, a Rulebook in a Drawer (opened with a hotkey or icon, closed by default), stamp
 buttons (StampTool). End of day: Ledger widget.
 
 ## Pitfalls

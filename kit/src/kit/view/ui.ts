@@ -64,6 +64,13 @@ export class Panel extends Phaser.GameObjects.Container {
     this.bg = scene.add.graphics();
     this.draw(fill);
     this.add(this.bg);
+    // If the game has drawn a 'ui_panel' sprite (e.g. 24x24 with 8px corners), use it as a nine-slice frame.
+    if (scene.textures.exists('ui_panel')) {
+      const src = scene.textures.get('ui_panel').getSourceImage();
+      const c = Math.floor(Math.min(src.width, src.height) / 3);
+      this.bg.clear();
+      this.add(scene.add.nineslice(0, 0, 'ui_panel', undefined, w, h, c, c, c, c).setOrigin(0));
+    }
     scene.add.existing(this);
   }
   draw(fill: number) {
@@ -284,5 +291,139 @@ export class Bar extends Phaser.GameObjects.Graphics {
     this.fillStyle(theme.shadow, 1).fillRect(0, 0, this.w, this.h);
     this.fillStyle(this.color, 1).fillRect(1, 1, Math.round((this.w - 2) * f), this.h - 2);
     return this;
+  }
+}
+
+/**
+ * Small square button showing an icon texture (with a 1-letter fallback), for
+ * the minimal HUD. Shows a tooltip and an optional key hint.
+ */
+export class IconButton extends Phaser.GameObjects.Container {
+  constructor(scene: Phaser.Scene, x: number, y: number, iconKey: string, tip: string, onClick: () => void, opts: { size?: number; hotkey?: string } = {}) {
+    super(scene, Math.round(x), Math.round(y));
+    const size = opts.size ?? 16;
+    const g = scene.add.graphics();
+    const draw = (hover: boolean) => {
+      g.clear();
+      g.fillStyle(theme.shadow, 0.85).fillRect(0, 0, size, size);
+      g.lineStyle(1, hover ? theme.accent : theme.panelLight, 1).strokeRect(0.5, 0.5, size - 1, size - 1);
+    };
+    draw(false);
+    this.add(g);
+    if (scene.textures.exists(iconKey)) this.add(scene.add.image(size / 2, size / 2, iconKey));
+    else this.add(text(scene, size / 2, size / 2 - 3, (opts.hotkey ?? tip)[0].toUpperCase(), { size: 8 }).setOrigin(0.5, 0));
+    this.setSize(size, size).setInteractive(new Phaser.Geom.Rectangle(size / 2, size / 2, size, size), Phaser.Geom.Rectangle.Contains);
+    this.input!.cursor = 'pointer';
+    this.on('pointerover', () => draw(true));
+    this.on('pointerout', () => draw(false));
+    this.on('pointerup', onClick);
+    tooltip(scene, this, () => (opts.hotkey ? `${tip} [${opts.hotkey}]` : tip));
+    if (opts.hotkey) scene.input.keyboard?.on(`keydown-${opts.hotkey.toUpperCase()}`, onClick);
+    this.setScrollFactor(0).setDepth(6000);
+    scene.add.existing(this);
+  }
+}
+
+/**
+ * Tiny HUD readout: an icon and a value on a translucent dark backing.
+ * Put a few of these in a screen corner; keep the rest of the screen for the world.
+ */
+export class HudChip extends Phaser.GameObjects.Container {
+  label: PixelText;
+  private bg: Phaser.GameObjects.Graphics;
+  private hasIcon: boolean;
+  constructor(scene: Phaser.Scene, x: number, y: number, iconKey: string | null, value = '') {
+    super(scene, Math.round(x), Math.round(y));
+    this.bg = scene.add.graphics();
+    this.add(this.bg);
+    this.hasIcon = !!(iconKey && scene.textures.exists(iconKey));
+    if (this.hasIcon) this.add(scene.add.image(2, 2, iconKey!).setOrigin(0));
+    this.label = text(scene, this.hasIcon ? 14 : 3, 3, value, { size: 8 });
+    this.add(this.label);
+    this.setScrollFactor(0).setDepth(6000);
+    this.setValue(value);
+    scene.add.existing(this);
+  }
+  setValue(v: string) {
+    if (this.label.text !== v) this.label.setText(v);
+    const w = Math.ceil(this.label.width) + (this.hasIcon ? 17 : 6);
+    this.bg.clear().fillStyle(theme.shadow, 0.7).fillRect(0, 0, w, 13);
+    return this;
+  }
+}
+
+/**
+ * A panel that is CLOSED by default and slides in from an edge when opened
+ * (shop, inventory, journal, rulebook...). While open it can pause the sim.
+ * Esc or the close button closes it. Put content in `drawer.content`.
+ *
+ *   const shop = new Drawer(this, { title: 'Shop', side: 'right', w: 180, hotkey: 'S', pause: true });
+ *   shop.content.add(new Button(this, 8, 8, 'Buy seeds', () => ...));
+ *   new IconButton(this, 452, 4, 'icon_shop', 'Shop', () => shop.toggle(), { hotkey: 'S' });
+ */
+export class Drawer extends Phaser.GameObjects.Container {
+  content: Phaser.GameObjects.Container;
+  isOpen = false;
+  side: 'left' | 'right' | 'bottom' | 'center';
+  w: number;
+  h: number;
+  private pause: boolean;
+  private onToggle?: (open: boolean) => void;
+  constructor(scene: Phaser.Scene, opts: { title: string; side?: 'left' | 'right' | 'bottom' | 'center'; w?: number; h?: number; pause?: boolean; onToggle?: (open: boolean) => void }) {
+    super(scene, 0, 0);
+    const { width, height } = scene.scale;
+    this.side = opts.side ?? 'right';
+    this.w = opts.w ?? (this.side === 'bottom' ? width - 16 : this.side === 'center' ? 260 : 170);
+    this.h = opts.h ?? (this.side === 'bottom' ? 90 : this.side === 'center' ? 170 : height - 16);
+    this.pause = opts.pause ?? true;
+    this.onToggle = opts.onToggle;
+    const panel = new Panel(scene, 0, 0, this.w, this.h);
+    this.add(panel);
+    this.add(text(scene, 6, 4, opts.title.toUpperCase(), { size: 8, bold: true, color: Phaser.Display.Color.IntegerToColor(theme.accent).rgba }));
+    const close = new Button(scene, this.w - 14, 2, 'x', () => this.close(), { w: 12, h: 11 });
+    this.add(close);
+    this.content = scene.add.container(0, 16);
+    this.add(this.content);
+    this.setScrollFactor(0).setDepth(7000).setVisible(false);
+    this.setPosition(...this.closedPos());
+    scene.input.keyboard?.on('keydown-ESC', () => { if (this.isOpen) this.close(); });
+    scene.add.existing(this);
+  }
+  private openPos(): [number, number] {
+    const { width, height } = this.scene.scale;
+    if (this.side === 'left') return [8, 8];
+    if (this.side === 'right') return [width - this.w - 8, 8];
+    if (this.side === 'bottom') return [8, height - this.h - 8];
+    return [Math.round((width - this.w) / 2), Math.round((height - this.h) / 2)];
+  }
+  private closedPos(): [number, number] {
+    const { width, height } = this.scene.scale;
+    const [ox, oy] = this.openPos();
+    if (this.side === 'left') return [-this.w - 4, oy];
+    if (this.side === 'right') return [width + 4, oy];
+    if (this.side === 'bottom') return [ox, height + 4];
+    return [ox, oy];
+  }
+  open() {
+    if (this.isOpen) return;
+    this.isOpen = true;
+    this.setVisible(true);
+    const [x, y] = this.openPos();
+    if (this.side === 'center') { this.setPosition(x, y).setAlpha(0); this.scene.tweens.add({ targets: this, alpha: 1, duration: 120 }); }
+    else this.scene.tweens.add({ targets: this, x, y, duration: 160, ease: 'Cubic.easeOut' });
+    if (this.pause && 'modalPause' in this.scene) (this.scene as any).modalPause = true;
+    this.onToggle?.(true);
+  }
+  close() {
+    if (!this.isOpen) return;
+    this.isOpen = false;
+    const [x, y] = this.closedPos();
+    if (this.side === 'center') this.scene.tweens.add({ targets: this, alpha: 0, duration: 100, onComplete: () => this.setVisible(false) });
+    else this.scene.tweens.add({ targets: this, x, y, duration: 140, ease: 'Cubic.easeIn', onComplete: () => this.setVisible(false) });
+    if (this.pause && 'modalPause' in this.scene) (this.scene as any).modalPause = false;
+    this.onToggle?.(false);
+  }
+  toggle() {
+    if (this.isOpen) this.close(); else this.open();
   }
 }

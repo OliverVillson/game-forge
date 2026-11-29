@@ -4,6 +4,10 @@ The cozy loop of tending a plot, selling produce and slowly improving a small
 life. Days are the unit of play; the player chooses how to spend limited time
 and energy.
 
+
+## Default camera
+Default camera: **top-down three-quarter**. The field fills the screen; the camera follows the player character across a map larger than the screen. Characters and objects y-sort so they overlap correctly. The brief may choose another camera; then follow the brief and `docs/house-style.md` section 5.
+
 ## Typical core loop
 prepare soil -> plant -> water/tend daily -> harvest -> sell -> buy better seeds/tools -> expand
 
@@ -24,7 +28,7 @@ prepare soil -> plant -> water/tend daily -> harvest -> sell -> buy better seeds
 - Expansion steps should roughly double income each time, 3-5 steps over 30 days.
 
 ## Screen layout pattern (480x270)
-Farm view takes most of the screen (top-down, camera follows player or fixed field);
+The farm fills the whole screen (camera per the Default camera section);
 HUD in a corner: day/season/time, money, energy bar; tool/seed hotbar at the bottom (InventoryGrid).
 
 ## Pitfalls

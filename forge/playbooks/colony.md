@@ -3,6 +3,10 @@
 The player places buildings and assigns a handful of workers who gather,
 produce and consume resources over days and seasons.
 
+
+## Default camera
+Default camera: **isometric**. An isometric map (IsoLayer, 32x16 diamonds) the player drag-pans; buildings and settlers depth-sort by row. The brief may choose another camera; then follow the brief and `docs/house-style.md` section 5.
+
 ## Typical core loop
 assign workers -> gather resources -> build/upgrade -> population grows -> new needs -> survive a pressure (winter, raids, decay)
 

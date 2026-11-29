@@ -5,7 +5,8 @@
  * events in onSimEvent().
  *
  * Built-in keys: Space = pause/resume, 1/2/3 = 1x/2x/4x speed.
- * Built-in: day/night tint, autosave at each new day, test hook.
+ * Built-in: lighting (ambient darkness, light sources, vignette, day/night),
+ * autosave at each new day, test hook.
  */
 import Phaser from 'phaser';
 import type { GameEvent, Simulation } from '../sim/engine';
@@ -13,6 +14,7 @@ import { createManifestAnims, preloadManifest } from './assets';
 import { autosave, loadGame } from './save';
 import { installTestHook } from './testhook';
 import { sfx } from './sfx';
+import { Lighting } from './lighting';
 
 export const SPEEDS = [0, 1, 2, 4] as const;
 
@@ -21,9 +23,17 @@ export abstract class SimScene<S> extends Phaser.Scene {
   /** 0 = paused, otherwise a multiplier. */
   speed = 1;
   private acc = 0;
-  private night?: Phaser.GameObjects.Rectangle;
-  /** Set false to disable the day/night tint. */
+  /** Darkness + light sources + vignette. Add lights in build(): this.lighting.addLight({...}). */
+  lighting!: Lighting;
+  /** Set false (in the constructor) to turn lighting off entirely. */
+  useLighting = true;
+  /** Set false to keep a fixed ambient (e.g. indoor scenes); then only dayAmbient is used. */
   dayNight = true;
+  /** Ambient colour at midday and at the darkest hour. Moody defaults: even day is a little dim. */
+  dayAmbient = 0xd6cfe0;
+  nightAmbient = 0x2c2548;
+  /** Vignette strength 0..1 (darkened screen edges). */
+  vignette = 0.55;
   /** Set true while a menu/dialogue is open to stop time (e.g. desk sims between documents). */
   modalPause = false;
 
@@ -54,12 +64,9 @@ export abstract class SimScene<S> extends Phaser.Scene {
     this.sim = this.makeSim();
     if (this.loadRequested) loadGame(this.sim);
     installTestHook(this);
+    this.lighting = new Lighting(this, { vignette: this.useLighting ? this.vignette : 0 });
+    if (!this.useLighting) this.lighting.setVisible(false);
     this.build();
-    if (this.dayNight) {
-      this.night = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0xffffff, 1)
-        .setOrigin(0).setScrollFactor(0).setDepth(8000);
-      this.night.setBlendMode(Phaser.BlendModes.MULTIPLY);
-    }
     const kb = this.input.keyboard;
     kb?.on('keydown-SPACE', () => this.togglePause());
     kb?.on('keydown-ONE', () => this.setSpeed(1));
@@ -91,11 +98,12 @@ export abstract class SimScene<S> extends Phaser.Scene {
       while (n-- > 0) this.sim.step1();
     }
     for (const e of this.sim.drainEvents()) this.onSimEvent(e);
-    if (this.night) {
-      // Multiply tint: white = no change; darker blue towards the end of the day.
-      const dark = Math.max(0, (this.sim.clock.dayProgress - 0.6) / 0.4) * 0.55;
-      this.night.fillColor = Phaser.Display.Color.GetColor(255 - dark * 200, 255 - dark * 190, 255 - dark * 90);
-      this.night.setVisible(dark > 0);
+    if (this.useLighting) {
+      // Ambient follows the clock: bright-ish through the day, falling to night after 60% of the day.
+      const dark = this.dayNight ? Math.max(0, Math.min(1, (this.sim.clock.dayProgress - 0.6) / 0.35)) : 0;
+      const a = Phaser.Display.Color.IntegerToColor(this.dayAmbient), b = Phaser.Display.Color.IntegerToColor(this.nightAmbient);
+      this.lighting.setAmbient(Phaser.Display.Color.GetColor(a.red + (b.red - a.red) * dark, a.green + (b.green - a.green) * dark, a.blue + (b.blue - a.blue) * dark));
+      this.lighting.update(dt);
     }
     this.draw(dt);
   }

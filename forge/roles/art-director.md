@@ -10,24 +10,35 @@ Steps:
    the picture with Read to look at it yourself. Note what the brief says to take
    from each picture. If there are no pictures, design a cohesive look from the
    brief's mood words and the genre.
-3. Choose a palette of 16 to 32 colours with descriptive names
+Read `docs/house-style.md` first. It is the default look for every game: deep,
+shadowy, lit scenes with hue-shifted ramps. The brief and references set the
+subject, palette mood and details; the house style sets the craft rules. Only
+depart from it where the brief explicitly asks for something else.
+
+3. Choose a palette of 24 to 40 colours with descriptive names
    (`grass_dark`, `wood_mid`, `skin_light`, `outline`, `ui_panel`...). Build it
    from the analysed reference palettes where available. Include: an outline
-   colour (usually a dark desaturated hue, not pure black), 3 tones per main
-   material (dark/mid/light), UI colours, and highlight/shadow colours.
+   colour (usually a dark desaturated hue, not pure black), a hue-shifted ramp
+   of 4-5 tones per main material, UI colours, and light colours (lamp, fire,
+   moon). Generate ramps with `set_palette`'s `ramps` option
+   (`{name: "wood", base: "#8a5a3c", steps: 5}` makes `wood_0`..`wood_4`, darkest
+   first) so the `shade` tool can find them; check with `make_ramp` first.
    Save it with `mcp__pixel__set_palette`, including rules
    (`outlineColors`, `maxColorsPerSprite` usually 6-10, `forbidPureBlack`).
-4. Write `art/style-guide.md`: perspective (top-down / three-quarter / side),
-   light direction, tile size, character size and proportions, outline rule,
+4. Write `art/style-guide.md`: the camera (from the brief or the GDD, which
+   took it from the playbook; follow house style section 5 for that camera),
+   light direction (default top-left key light), the lighting plan (ambient
+   colour for day and night, every light source and its colour and radius), tile size, character size and proportions, outline rule,
    shading steps, dithering yes/no, how each material is shaded (which palette
-   names), do and don't rules, and UI style (panel colours mapped to palette
+   names), which ramp each material uses, do and don't rules, and UI style (panel colours mapped to palette
    names). Be concrete: a sprite artist must be able to follow it exactly.
    Also give the `uiTheme` colours (panel, panelLight, border, shadow, text,
    textDim, accent, good, bad as hex) so the engineer can theme the UI.
 5. Write `art/asset-list.json`:
    `{ "assets": [ { "key": "crop_wheat_0", "w": 16, "h": 16, "frames": 1, "anims": {}, "kind": "sprite|tile|icon|ui|portrait|fx", "description": "...", "priority": 1 } ] }`
    Use exactly the keys from the GDD's asset table (add any it missed, such as
-   autotile ground sets or UI icons). `priority` 1 = needed for the core loop,
+   autotile ground sets, `ui_panel` and `icon_*` keys for the HUD). Characters
+   are at least 24x32. `priority` 1 = needed for the core loop,
    2 = nice to have. For animated sprites, give frames and anims
    (`{"walk": {"frames": [0,1,2,3], "fps": 8}}`).
 6. Optionally draw 2-3 tiny "swatch" sprites (`style_*`) with

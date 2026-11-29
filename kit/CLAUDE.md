@@ -64,6 +64,18 @@ speed (1/2/3), day/night tint, autosave, and the test hook come for free.
 - Text: use `text()` from the kit (crisp built-in pixel font). Capital letters are 7px
   tall at size 8; one line is 10px. Plan layouts on a 480x270 screen.
 
+## Look and screen (house style)
+
+`docs/house-style.md` is the default look for every game. In short:
+- Deep, shadowy scenes: SimScene's lighting darkens the world (`dayAmbient`,
+  `nightAmbient`, vignette); add light sources with `this.lighting.addLight`
+  and ground objects with `addShadow`.
+- The world fills the screen. No permanent panels. HUD = `HudChip`s and
+  `IconButton`s; menus are `Drawer`s, closed by default (hotkey + Esc).
+- The camera comes from the style guide (top-down three-quarter, side-on
+  diorama, first-person desk view, isometric); helpers in `perspective.ts`.
+- Depths: world below 4000, lighting 4000-4001, UI 5000+, HUD 6000, drawers 7000, toasts 10000.
+
 ## Checks (must all pass before a milestone is done)
 
 ```

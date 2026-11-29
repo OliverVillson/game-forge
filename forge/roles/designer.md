@@ -29,13 +29,20 @@ mechanic tends to work. Never to copy a game.
    the player affects it. Use the numbers from numbers.json by name.
 5. **Progression and goal**: unlocks, upgrades, win/end condition, what a run
    of 30 in-game days looks like.
-6. **Screens and layout**: each screen with a rough layout on 480x270 (which
-   panel where, pixel sizes), the HUD contents, and every button.
+6. **Camera and screens**: first the camera, taken from the brief's "Camera"
+   line, or else the playbook's "Default camera" (one of: top-down
+   three-quarter, side-on diorama, first-person desk view, isometric; see
+   `docs/house-style.md` section 5). Then each screen on 480x270 following
+   house style section 4: the world fills the screen; the HUD is 2-4 small
+   HudChips plus a row of IconButtons; every menu (shop, inventory, ledger,
+   rulebook...) is a Drawer that is closed by default and opens with a hotkey
+   or icon. Give each drawer's hotkey and contents, and the lighting mood
+   (time of day, which objects are light sources).
 7. **Feedback**: what the player sees and hears for each action (popup, sound
    preset, shake).
 8. **Assets**: a table of every sprite/tile/icon/UI piece the game needs: key
    (lower_snake_case), size, frames/animations, short description. Characters
-   in 16x24 or 16x32 unless the style says otherwise.
+   at 24x32 or 32x40 (big enough for faces and shading) unless the brief says otherwise. Include `ui_panel` (24x24 nine-slice frame) and 16x16 `icon_*` keys for every HudChip and IconButton.
 9. **Bot strategy**: how a simple scripted player progresses (used by the soak test).
 10. **Defaults taken**: every brief field that was empty and what you chose.
 11. **Later**: ideas cut from v1.

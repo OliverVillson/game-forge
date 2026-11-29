@@ -3,6 +3,10 @@
 The player builds production chains on a grid: extractors, conveyors or
 transfers, machines, and a sink that pays.
 
+
+## Default camera
+Default camera: **top-down three-quarter**. A grid floor the player drag-pans; machines are slightly taller than their tile so they read as objects. The brief may choose another camera; then follow the brief and `docs/house-style.md` section 5.
+
 ## Typical core loop
 place extractor -> route items -> machine converts -> deliver for money/research -> unlock new machines -> bigger chains
 

@@ -16,6 +16,7 @@ import { analyze } from './analyze';
 import { encodePng, readImage, scaleNearest, writeImage, type Img } from './image';
 import { autotile, compose, contactSheet, deriveFrames, lint, paletteSwatch, preview, recolor } from './ops';
 import { Store, type Sprite } from './store';
+import { applyToFrames, dropShadowFrame, makeRamp, seloutFrame, shadeFrame, type LightDir } from './shading';
 
 const dir = resolve(process.env.GAME_DIR ?? process.cwd());
 const store = new Store(dir);
@@ -52,17 +53,21 @@ server.registerTool('analyze_reference', {
 }));
 
 server.registerTool('set_palette', {
-  description: 'Save the game\'s palette (art/palette.json). Every colour has a lower_snake_case name, a hex value and a single character used in sprite grids (auto-assigned if omitted; "." is always transparent). Optional style rules are enforced by lint_style. All other tools reject colours outside this palette. Returns the char legend and a swatch.',
+  description: 'Save the game\'s palette (art/palette.json). Give single colours in `colors` and/or material `ramps`: each ramp turns one base colour into 4-5 hue-shifted tones named <name>_0 (darkest) .. <name>_4 (lightest), with shadows shifted cool and highlights warm. shade/selout use ramps, so every material should be a ramp. Every colour gets a single character for sprite grids (auto-assigned; "." is transparent). Optional style rules are enforced by lint_style. Returns the char legend and a swatch.',
   inputSchema: {
-    colors: z.array(z.object({ name: z.string(), hex: z.string(), char: z.string().optional() })).min(2).max(64),
+    colors: z.array(z.object({ name: z.string(), hex: z.string(), char: z.string().optional() })).max(64).optional(),
+    ramps: z.array(z.object({ name: z.string(), base: z.string().describe('the mid tone, e.g. #8a5a3a'), steps: z.number().int().min(3).max(6).optional(), shift: z.number().min(0).max(0.5).optional().describe('hue shift strength, default 0.22') })).optional(),
     rules: z.object({
       outlineColors: z.array(z.string()).optional().describe('Palette names allowed on sprite silhouettes'),
       maxColorsPerSprite: z.number().int().optional(),
       forbidPureBlack: z.boolean().optional(),
     }).optional(),
   },
-}, wrap(({ colors, rules }: { colors: { name: string; hex: string; char?: string }[]; rules?: Record<string, unknown> }) => {
-  const pal = store.setPalette(colors, rules as never);
+}, wrap(({ colors, ramps, rules }: { colors?: { name: string; hex: string; char?: string }[]; ramps?: { name: string; base: string; steps?: number; shift?: number }[]; rules?: Record<string, unknown> }) => {
+  const all = [...(colors ?? [])];
+  for (const r of ramps ?? []) makeRamp(r.base, r.steps ?? 5, { shift: r.shift }).forEach((hex, i) => all.push({ name: `${r.name}_${i}`, hex }));
+  if (all.length < 2) throw new Error('give at least two colours (colors and/or ramps)');
+  const pal = store.setPalette(all, rules as never);
   return ok(txt(`Palette saved (${pal.colors.length} colours). Legend: ${pal.colors.map((c) => `${c.char}=${c.name}`).join('  ')}  .=transparent`), img(paletteSwatch(pal.colors)));
 }));
 
@@ -175,6 +180,51 @@ server.registerTool('paint', {
   s.frames[fi] = g.map((r) => r.join(''));
   store.saveSprite(s);
   return ok(txt(describeSprite(s)), img(preview(store, s)));
+}));
+
+server.registerTool('make_ramp', {
+  description: 'Preview a hue-shifted colour ramp from a base colour (darkest first) without saving it. Use it to try bases before set_palette.',
+  inputSchema: { base: z.string(), steps: z.number().int().min(3).max(6).optional(), shift: z.number().min(0).max(0.5).optional() },
+}, wrap(({ base, steps, shift }: { base: string; steps?: number; shift?: number }) => {
+  const r = makeRamp(base, steps ?? 5, { shift });
+  return ok(txt(r.join(' ')), img(paletteSwatch(r.map((hex, i) => ({ hex, name: String(i) })))));
+}));
+
+const lightEnum = z.enum(['top-left', 'top', 'top-right', 'left', 'right']);
+
+server.registerTool('shade', {
+  description: 'Automatically light and shade a sprite drawn in flat ramp colours: pixels on the edge facing the light go one tone lighter, pixels on the far side 1-2 tones darker, bottom rows get ambient occlusion. Only colours that belong to a ramp change (names like wood_0..wood_4 or wood_dark/wood_mid/wood_light). Draw flat mid tones first, then shade, then hand-fix with edit_sprite. All frames unless `frame` is given.',
+  inputSchema: { name: z.string(), frame: z.number().int().min(0).optional(), light: lightEnum.optional(), depth: z.number().int().min(1).max(4).optional().describe('how far the core shadow reaches, default 2'), highlight: z.boolean().optional(), ao: z.boolean().optional() },
+}, wrap(({ name, frame, light, depth, highlight, ao }: { name: string; frame?: number; light?: LightDir; depth?: number; highlight?: boolean; ao?: boolean }) => {
+  const s = store.getSprite(name);
+  const pal = store.palette(), rules = store.rules();
+  const changed = applyToFrames(s, frame, (rows) => shadeFrame(rows, pal, rules, { light, depth, highlight, ao }));
+  store.saveSprite(s);
+  return ok(txt(`Shaded ${changed} pixels. ${changed === 0 ? 'Nothing changed: are the colours ramps (name_0..name_4)? ' : ''}${describeSprite(s)}`), img(preview(store, s)));
+}));
+
+server.registerTool('selout', {
+  description: 'Selective outline: on the lit side, replace the dark outline with the darkest tone of the material it touches, keeping the hard outline only on the shadow side and the ground edge. Makes sprites look lit instead of stickered. Needs style rules outlineColors.',
+  inputSchema: { name: z.string(), frame: z.number().int().min(0).optional(), light: lightEnum.optional(), soften: z.boolean().optional().describe('use the second-darkest tone instead (softer)') },
+}, wrap(({ name, frame, light, soften }: { name: string; frame?: number; light?: LightDir; soften?: boolean }) => {
+  const s = store.getSprite(name);
+  const pal = store.palette(), rules = store.rules();
+  const changed = applyToFrames(s, frame, (rows) => seloutFrame(rows, pal, rules, { light, soften }));
+  store.saveSprite(s);
+  return ok(txt(`Recoloured ${changed} outline pixels. ${describeSprite(s)}`), img(preview(store, s)));
+}));
+
+server.registerTool('drop_shadow', {
+  description: 'Add a shadow inside the sprite canvas on transparent pixels: "ground" = flat oval under the lowest row (leave 2-3 empty rows at the bottom when drawing), "cast" = silhouette offset away from the light (dx, dy, default 2,1). Use a dark translucent-looking palette colour (e.g. shadow_0). For moving characters prefer the kit\'s addShadow() in code.',
+  inputSchema: { name: z.string(), color: z.string().describe('palette colour name'), style: z.enum(['ground', 'cast']).optional(), dx: z.number().int().optional(), dy: z.number().int().optional(), frame: z.number().int().min(0).optional() },
+}, wrap(({ name, color, style, dx, dy, frame }: { name: string; color: string; style?: 'ground' | 'cast'; dx?: number; dy?: number; frame?: number }) => {
+  const pal = store.palette();
+  const c = pal.colors.find((x) => x.name === color);
+  if (!c) throw new Error(`palette has no colour "${color}"`);
+  const s = store.getSprite(name);
+  const changed = applyToFrames(s, frame, (rows) => dropShadowFrame(rows, c.char, { style, dx, dy }));
+  store.saveSprite(s);
+  return ok(txt(`Added ${changed} shadow pixels${changed === 0 ? ' (no free space: leave empty rows below the object)' : ''}. ${describeSprite(s)}`), img(preview(store, s)));
 }));
 
 server.registerTool('derive_frames', {

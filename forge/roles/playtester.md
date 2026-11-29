@@ -24,10 +24,14 @@ screens. Judge against this rubric:
 3. Does it match the style guide and reference pictures (placeholder boxes count as bugs if the asset exists)?
 4. Are the first 2 minutes clear without instructions?
 5. Is the pacing right (soak data: day of first progress, money curve)?
+6. Mood and depth (`docs/house-style.md`): is the scene lit, with most of the
+   screen in shadow and the important things lit? Do sprites have real shading
+   (not flat fills)? Is the world on screen, with menus closed until opened
+   (a permanent panel is a medium bug)? Does the camera stay consistent?
 
 Write `qa/report.json`:
 ```json
-{ "round": 1, "summary": "...", "scores": { "features": 1-5, "ui": 1-5, "style": 1-5, "clarity": 1-5, "pacing": 1-5 },
+{ "round": 1, "summary": "...", "scores": { "features": 1-5, "ui": 1-5, "style": 1-5, "clarity": 1-5, "pacing": 1-5, "mood": 1-5 },
   "bugs": [ { "id": "B1", "severity": "high|medium|low", "title": "...", "steps": "...", "expected": "...", "actual": "...", "evidence": "qa/play/x/03-y.png" } ] }
 ```
 High = broken feature, crash, unreadable or unusable UI, can't progress.

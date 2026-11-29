@@ -159,6 +159,7 @@ const server = createServer(async (req, res) => {
       json(res, 200, {
         presets: PRESETS, models: MODELS, efforts: EFFORTS, stages: STAGES,
         playbooks: readdirSync(PLAYBOOKS_DIR).map((f) => f.replace(/\.md$/, '')),
+        cameras: Object.fromEntries(readdirSync(PLAYBOOKS_DIR).map((f) => [f.replace(/\.md$/, ''), /Default camera: \*\*(.+?)\*\*/.exec(readFileSync(join(PLAYBOOKS_DIR, f), 'utf8'))?.[1] ?? ''])),
         template: readFileSync(join(FORGE_DIR, 'templates', 'brief.md'), 'utf8'),
         rust: await hasRust(), gamesDir: GAMES_DIR, running: anyRunning(),
       });

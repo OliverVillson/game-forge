@@ -9,3 +9,5 @@ export * from './tiles';
 export * from './desk';
 export * from './menu';
 export * from './font';
+export * from './lighting';
+export * from './perspective';
