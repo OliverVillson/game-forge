@@ -147,7 +147,7 @@ server.registerTool('paint', {
     name: z.string(),
     width: z.number().int().min(1).max(512).optional().describe('needed when creating'),
     height: z.number().int().min(1).max(512).optional(),
-    frame: z.number().int().min(0).optional(),
+    frame: z.number().int().min(0).optional().describe('Frame to paint (default 0). Use the current frame count to add a new frame, copied from the last.'),
     background: z.string().length(1).optional(),
     ops: z.array(z.object({
       op: z.enum(['rect', 'outline', 'line', 'dither', 'ellipse', 'speckle', 'hband']).describe('rect: filled box; outline: box border; line: x,y to x2,y2; dither: checker of c and c2 in a box; ellipse: filled ellipse in a box; speckle: random single pixels of c at density 0..1 in a box (seeded); hband: rows y..y+h of c (gradient bands)'),
@@ -165,7 +165,9 @@ server.registerTool('paint', {
     s = { name, w: width, h: height, frames: [Array(height).fill((background ?? '.').repeat(width))] };
   }
   const fi = frame ?? 0;
-  if (!s.frames[fi]) throw new Error(`no frame ${fi}`);
+  // Painting frame N where N == frame count adds a new frame (a copy of the last one).
+  if (fi === s.frames.length) s.frames.push([...s.frames[fi - 1]]);
+  if (!s.frames[fi]) throw new Error(`no frame ${fi} (sprite has ${s.frames.length}; paint frame ${s.frames.length} to add one)`);
   const g = s.frames[fi].map((r) => [...r]);
   const put = (x: number, y: number, c: string) => { if (x >= 0 && y >= 0 && x < s.w && y < s.h) g[y][x] = c; };
   for (const o of ops) {

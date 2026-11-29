@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import type { Effort } from './claude';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+
+// Cloud containers ship a preinstalled Chromium; use it for the boot check if Playwright's own is absent.
+if (!process.env.PW_CHROMIUM_PATH && existsSync('/opt/pw-browsers/chromium')) process.env.PW_CHROMIUM_PATH = '/opt/pw-browsers/chromium';
 export const KIT_DIR = join(ROOT, 'kit');
 export const FORGE_DIR = join(ROOT, 'forge');
 export const ROLES_DIR = join(FORGE_DIR, 'roles');
