@@ -24,6 +24,7 @@
   "scripts/boot.ts": "a5c3850172f88e3f",
   "scripts/gen-font.py": "4cb6d5608bc06207",
   "scripts/kitlock.ts": "23d3ba76d4c40666",
+  "scripts/play.ts": "648f7cb05e4458fe",
   "scripts/soak.ts": "5a9a44cc2d8e3a3a",
   "index.html": "2a3b7efde1510275",
   "vite.config.ts": "8970c4785e28a981",

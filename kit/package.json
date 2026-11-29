@@ -12,7 +12,8 @@
     "soak": "tsx scripts/soak.ts",
     "boot": "tsx scripts/boot.ts",
     "kitlock": "tsx scripts/kitlock.ts",
-    "check": "npm run kitlock && npm run typecheck && npm run test && npm run soak && npm run build && npm run boot"
+    "check": "npm run kitlock && npm run typecheck && npm run test && npm run soak && npm run build && npm run boot",
+    "play": "tsx scripts/play.ts"
   },
   "dependencies": {
     "phaser": "3.90.0"
