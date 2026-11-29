@@ -371,21 +371,21 @@ export class Pipeline extends EventEmitter {
       await this.agent('spriteArtist', step, [
         `Task: draw these ${keys.length} assets from art/asset-list.json (batch ${i / BATCH + 1} of ${Math.ceil(sorted.length / BATCH)}):`,
         keys.map((k) => `- ${k}`).join('\n'),
-        'Follow art/style-guide.md exactly. Look at already drawn sprites with mcp__pixel__contact_sheet first so the new ones match them.',
+        'Follow art/style-guide.md and docs/house-style.md section 3 exactly. Characters start from mcp__pixel__character_base. Look at already drawn sprites with mcp__pixel__contact_sheet first so the new ones match them.',
         'End with mcp__pixel__lint_style on your sprites and fix any errors. Finish with the JSON summary.',
       ].join('\n'));
       this.markDone(step, `Sprites batch ${i / BATCH + 1}`);
     }
     // Art review: the art director looks at everything together, the artist redraws what breaks the guide.
-    const rounds = Math.min(2, this.state.settings.fixRounds);
+    const rounds = 2; // art always gets two review rounds: polish matters
     for (let round = 1; round <= rounds; round++) {
       const step = `art-review${round}`;
       if (this.isDone(step)) continue;
       this.guard();
       const review = await this.agent('artDirector', step,
-        'Task: review all drawn sprites. Call mcp__pixel__asset_status, mcp__pixel__lint_style and mcp__pixel__contact_sheet (with the reference pictures). List every sprite that is missing, breaks art/style-guide.md, reads poorly at 1x, or doesn\'t look like it belongs to the same set. Do not draw anything yourself. Finish with the JSON: {"redraw": [{"key": "...", "reason": "..."}], "summary": "..."}; an empty redraw list means the art is good.',
+        'Task: review all drawn sprites, strictly. Call mcp__pixel__asset_status, mcp__pixel__lint_style and mcp__pixel__contact_sheet (with the reference pictures), and view_sprite on anything that looks weak. List every sprite that is missing, breaks art/style-guide.md, fails the polish checklist at the end of docs/house-style.md section 3 (flat areas, missing outline, fewer than 3 tones, no highlight, no shadow), reads poorly at 1x, has characters not built on character_base proportions, or doesn\'t look like it belongs to the same set. Put the weakest first and give a concrete fix in each reason (e.g. "add grain lines and a highlight on the top-left edge"). Do not draw anything yourself. Finish with the JSON: {"redraw": [{"key": "...", "reason": "..."}], "summary": "..."}; an empty redraw list means the art is good.',
         { schema: { type: 'object', properties: { redraw: { type: 'array', items: { type: 'object', properties: { key: { type: 'string' }, reason: { type: 'string' } }, required: ['key', 'reason'] } }, summary: { type: 'string' } }, required: ['redraw', 'summary'] } });
-      const redraw = ((review.structured as { redraw?: { key: string; reason: string }[] })?.redraw ?? []).slice(0, 15);
+      const redraw = ((review.structured as { redraw?: { key: string; reason: string }[] })?.redraw ?? []).slice(0, 20);
       this.markDone(step, `Art review ${round}`);
       if (!redraw.length) break;
       this.guard();

@@ -24,8 +24,9 @@ screens. Judge against this rubric:
 3. Does it match the style guide and reference pictures (placeholder boxes count as bugs if the asset exists)?
 4. Are the first 2 minutes clear without instructions?
 5. Is the pacing right (soak data: day of first progress, money curve)?
-6. Mood and depth (`docs/house-style.md`): is the scene lit, with most of the
-   screen in shadow and the important things lit? Do sprites have real shading
+6. Look and depth (`docs/house-style.md`): does it look cozy, warm and richly
+   shaded, with compact characters, textured ground and shadows under things,
+   and moody evening and night lighting? Do sprites have real shading
    (not flat fills)? Is the world on screen, with menus closed until opened
    (a permanent panel is a medium bug)? Does the camera stay consistent?
 

@@ -38,22 +38,29 @@ export function makeRamp(base: string, steps = 5, opts: { shift?: number; darkes
   const [r, g, b] = hexToRgba(base);
   const { h, s, l } = rgbToHsl(r, g, b);
   const shift = opts.shift ?? 0.22;
-  const lo = opts.darkest ?? Math.max(0.06, l * 0.28);
+  const lo = opts.darkest ?? Math.max(0.08, l * 0.34);
   const hi = opts.lightest ?? Math.min(0.9, l + (1 - l) * 0.62);
   const mid = Math.floor((steps - 1) / 2);
   const out: string[] = [];
   for (let i = 0; i < steps; i++) {
     let L: number, H = h, S = s;
+    // Keep chroma (colour intensity) steady rather than HSL saturation:
+    // the same S at a lower L would turn skin shadows into vivid red.
+    const C = (1 - Math.abs(2 * l - 1)) * s;
+    const avail = (x: number) => Math.max(0.02, 1 - Math.abs(2 * x - 1));
+    // Near black or white there is less room for colour: shrink chroma too.
+    const satFor = (L: number, c: number) => Math.min(1, (c * Math.pow(Math.min(1, avail(L) / avail(l)), 0.6)) / avail(L));
     if (i < mid) {
       const t = (mid - i) / mid;
-      L = l - (l - lo) * t;
+      // Gentle first shadow step, deep last one.
+      L = l - (l - lo) * Math.pow(t, 1.4);
       H = hueToward(h, 250, shift * t * 1.2);
-      S = s * (1 + 0.15 * t) - (i === 0 ? 0.08 : 0);
+      S = satFor(L, C * (1 - 0.1 * t));
     } else if (i > mid) {
       const t = (i - mid) / (steps - 1 - mid);
       L = l + (hi - l) * t;
       H = hueToward(h, 55, shift * t);
-      S = s * (1 - 0.25 * t);
+      S = satFor(L, C * (1 - 0.3 * t));
     } else L = l;
     out.push(hslToHex(H, S, L));
   }

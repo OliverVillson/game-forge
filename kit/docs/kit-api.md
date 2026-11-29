@@ -120,7 +120,7 @@ if you must, call `super.x()` first.
 | `theme` | current colours (`theme.good`, `theme.bad`, `theme.text`...) |
 
 ### Lighting (`lighting.ts`) — SimScene creates `this.lighting` before `build()`
-Fields on SimScene: `dayAmbient` (default `0xd6cfe0`), `nightAmbient` (`0x2c2548`), `vignette` (0.55),
+Fields on SimScene: `dayAmbient` (default warm white `0xf6eee2`), `duskAmbient` (golden `0xe8a878`), `nightAmbient` (`0x2c2548`), `vignette` (0.55),
 `useLighting` (set false in the constructor to turn it off). Ambient fades from day to night automatically.
 `this.lighting.addLight({ x, y, radius, color, intensity?, flicker?, follow?, offsetX?, offsetY?, on? })` returns a
 light you can change (`light.radius = 80; light.on = false`) or `removeLight(light)`. `setAmbient(color)`, `clearLights()`.

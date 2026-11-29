@@ -16,6 +16,7 @@ import { analyze } from './analyze';
 import { encodePng, readImage, scaleNearest, writeImage, type Img } from './image';
 import { autotile, compose, contactSheet, deriveFrames, lint, paletteSwatch, preview, recolor } from './ops';
 import { Store, type Sprite } from './store';
+import { characterBase } from './character';
 import { applyToFrames, dropShadowFrame, makeRamp, seloutFrame, shadeFrame, type LightDir } from './shading';
 
 const dir = resolve(process.env.GAME_DIR ?? process.cwd());
@@ -242,6 +243,26 @@ server.registerTool('derive_frames', {
   const s = deriveFrames(store.getSprite(name), kind, base_frame ?? 0, anim_name, fps);
   store.saveSprite(s);
   return ok(txt(describeSprite(s)), img(preview(store, s)));
+}));
+
+const material = z.union([z.string(), z.array(z.string()).min(1).max(3)]);
+server.registerTool('character_base', {
+  description: 'START EVERY CHARACTER HERE. Generates a polished compact 16x24 character (big head, short limbs, cozy farming-sim proportions) with front ("down"), back ("up") and side (facing right) views and 4-frame walk cycles, coloured from palette ramps. Anims: walk_down, walk_up, walk_side, idle_down, idle_up, idle_side. Then make it unique by hand with edit_sprite (hair shape, face, clothes details, apron, accessories) on every frame, keeping the proportions. Each material is a ramp prefix ("skin" = skin_0..skin_n) or [dark, mid, light] palette names.',
+  inputSchema: {
+    name: z.string(),
+    skin: material, hair: material, top: material, bottom: material,
+    shoes: material.optional().describe('default: darkest bottom tone'),
+    eyes: z.string().optional().describe('palette name; default outline colour'),
+    blush: z.string().optional().describe('palette name for the cheek pixels (a soft pink/red); default skin shadow'),
+    outline: z.string().optional().describe('palette name; default the first outline colour from the style rules'),
+    hair_style: z.enum(['short', 'long', 'bun', 'cap']).optional().describe('cap uses the top colours'),
+    views: z.array(z.enum(['down', 'up', 'side'])).optional().describe('default all three; a side-on game may need only side'),
+    fps: z.number().optional(),
+  },
+}, wrap((spec: Parameters<typeof characterBase>[2]) => {
+  const s = characterBase(store.palette(), store.rules(), spec);
+  store.saveSprite(s);
+  return ok(txt(describeSprite(s) + '\nNow customise it with edit_sprite so this character is recognisable (hair shape, outfit details, accessories), keeping the body proportions.'), img(preview(store, s)));
 }));
 
 server.registerTool('recolor', {

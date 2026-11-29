@@ -10,8 +10,9 @@ Steps:
    the picture with Read to look at it yourself. Note what the brief says to take
    from each picture. If there are no pictures, design a cohesive look from the
    brief's mood words and the genre.
-Read `docs/house-style.md` first. It is the default look for every game: deep,
-shadowy, lit scenes with hue-shifted ramps. The brief and references set the
+Read `docs/house-style.md` first. It is the default look for every game:
+cozy, warm, richly shaded pixel art in the farming-life tradition with compact
+characters, hue-shifted ramps and real lighting. The brief and references set the
 subject, palette mood and details; the house style sets the craft rules. Only
 depart from it where the brief explicitly asks for something else.
 
@@ -23,6 +24,9 @@ depart from it where the brief explicitly asks for something else.
    moon). Generate ramps with `set_palette`'s `ramps` option
    (`{name: "wood", base: "#8a5a3c", steps: 5}` makes `wood_0`..`wood_4`, darkest
    first) so the `shade` tool can find them; check with `make_ramp` first.
+   Always include the character ramps `skin` (2-3 skin tones as separate
+   ramps if the cast is varied: `skin`, `skin2`...), `hair`, and the outfit
+   ramps, so `character_base` can colour characters.
    Save it with `mcp__pixel__set_palette`, including rules
    (`outlineColors`, `maxColorsPerSprite` usually 6-10, `forbidPureBlack`).
 4. Write `art/style-guide.md`: the camera (from the brief or the GDD, which
@@ -38,7 +42,7 @@ depart from it where the brief explicitly asks for something else.
    `{ "assets": [ { "key": "crop_wheat_0", "w": 16, "h": 16, "frames": 1, "anims": {}, "kind": "sprite|tile|icon|ui|portrait|fx", "description": "...", "priority": 1 } ] }`
    Use exactly the keys from the GDD's asset table (add any it missed, such as
    autotile ground sets, `ui_panel` and `icon_*` keys for the HUD). Characters
-   are at least 24x32. `priority` 1 = needed for the core loop,
+   are 16x24 sheets made with `character_base` (12 frames: walk_down 0-3, walk_up 4-7, walk_side 8-11). `priority` 1 = needed for the core loop,
    2 = nice to have. For animated sprites, give frames and anims
    (`{"walk": {"frames": [0,1,2,3], "fps": 8}}`).
 6. Optionally draw 2-3 tiny "swatch" sprites (`style_*`) with

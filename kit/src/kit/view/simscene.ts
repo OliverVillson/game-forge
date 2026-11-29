@@ -29,8 +29,9 @@ export abstract class SimScene<S> extends Phaser.Scene {
   useLighting = true;
   /** Set false to keep a fixed ambient (e.g. indoor scenes); then only dayAmbient is used. */
   dayNight = true;
-  /** Ambient colour at midday and at the darkest hour. Moody defaults: even day is a little dim. */
-  dayAmbient = 0xd6cfe0;
+  /** Ambient colour at midday, at golden hour (dusk) and at the darkest hour. */
+  dayAmbient = 0xf6eee2;
+  duskAmbient = 0xe8a878;
   nightAmbient = 0x2c2548;
   /** Vignette strength 0..1 (darkened screen edges). */
   vignette = 0.55;
@@ -99,10 +100,12 @@ export abstract class SimScene<S> extends Phaser.Scene {
     }
     for (const e of this.sim.drainEvents()) this.onSimEvent(e);
     if (this.useLighting) {
-      // Ambient follows the clock: bright-ish through the day, falling to night after 60% of the day.
+      // Ambient follows the clock: warm day, golden dusk after 60% of the day, then deep night.
       const dark = this.dayNight ? Math.max(0, Math.min(1, (this.sim.clock.dayProgress - 0.6) / 0.35)) : 0;
-      const a = Phaser.Display.Color.IntegerToColor(this.dayAmbient), b = Phaser.Display.Color.IntegerToColor(this.nightAmbient);
-      this.lighting.setAmbient(Phaser.Display.Color.GetColor(a.red + (b.red - a.red) * dark, a.green + (b.green - a.green) * dark, a.blue + (b.blue - a.blue) * dark));
+      const C = Phaser.Display.Color;
+      const [from, to, t] = dark < 0.5 ? [this.dayAmbient, this.duskAmbient, dark * 2] : [this.duskAmbient, this.nightAmbient, (dark - 0.5) * 2];
+      const a = C.IntegerToColor(from), b = C.IntegerToColor(to);
+      this.lighting.setAmbient(C.GetColor(a.red + (b.red - a.red) * t, a.green + (b.green - a.green) * t, a.blue + (b.blue - a.blue) * t));
       this.lighting.update(dt);
     }
     this.draw(dt);

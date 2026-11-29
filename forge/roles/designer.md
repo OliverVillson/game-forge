@@ -42,7 +42,7 @@ mechanic tends to work. Never to copy a game.
    preset, shake).
 8. **Assets**: a table of every sprite/tile/icon/UI piece the game needs: key
    (lower_snake_case), size, frames/animations, short description. Characters
-   at 24x32 or 32x40 (big enough for faces and shading) unless the brief says otherwise. Include `ui_panel` (24x24 nine-slice frame) and 16x16 `icon_*` keys for every HudChip and IconButton.
+   are compact 16x24 sprites (house style section 3) with front, back and side walk animations; list them as `<name>` sheets with anims walk_down/walk_up/walk_side. Trees 32x48 or larger; give common ground tiles 2-4 variants (`tile_grass_0`..`tile_grass_3`). Include `ui_panel` (24x24 nine-slice frame) and 16x16 `icon_*` keys for every HudChip and IconButton.
 9. **Bot strategy**: how a simple scripted player progresses (used by the soak test).
 10. **Defaults taken**: every brief field that was empty and what you chose.
 11. **Later**: ideas cut from v1.
